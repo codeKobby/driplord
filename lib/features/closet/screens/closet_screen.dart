@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -96,15 +97,27 @@ class _ClosetScreenState extends ConsumerState<ClosetScreen> {
         ),
         actions: [
           if (!_isSearching)
-            IconButton(
-              icon: const Icon(LucideIcons.search),
-              onPressed: _toggleSearch,
+            Semantics(
+              label: "Search closet",
+              child: IconButton(
+                icon: const Icon(LucideIcons.search),
+                onPressed: () {
+                  HapticFeedback.lightImpact();
+                  _toggleSearch();
+                },
+                color: _AppColors.getTextPrimary(context),
+              ),
+            ),
+          Semantics(
+            label: "Open filters",
+            child: IconButton(
+              icon: const Icon(LucideIcons.sliders),
+              onPressed: () {
+                HapticFeedback.lightImpact();
+                _showFilterSheet();
+              },
               color: _AppColors.getTextPrimary(context),
             ),
-          IconButton(
-            icon: const Icon(LucideIcons.sliders),
-            onPressed: _showFilterSheet,
-            color: _AppColors.getTextPrimary(context),
           ),
           const SizedBox(width: 8),
         ],
@@ -406,6 +419,7 @@ class _ClosetScreenState extends ConsumerState<ClosetScreen> {
       selected: isSelected,
       onSelected: (selected) {
         if (selected) {
+          HapticFeedback.lightImpact();
           ref.read(selectedCategoryProvider.notifier).setCategory(label);
         }
       },
