@@ -30,10 +30,16 @@ class ClosetFilterSheet extends ConsumerWidget {
                   color: isDarkMode ? AppColors.textPrimary : Colors.black,
                 ),
               ),
-              IconButton(
-                icon: const Icon(LucideIcons.x),
-                onPressed: () => Navigator.pop(context),
-                color: isDarkMode ? AppColors.textSecondary : Colors.black54,
+              Semantics(
+                label: "Close filter and sort sheet",
+                child: Tooltip(
+                  message: "Close",
+                  child: IconButton(
+                    icon: const Icon(LucideIcons.x),
+                    onPressed: () => Navigator.pop(context),
+                    color: isDarkMode ? AppColors.textSecondary : Colors.black54,
+                  ),
+                ),
               ),
             ],
           ),
