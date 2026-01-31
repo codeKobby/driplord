@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -74,7 +75,10 @@ class _MainScaffoldState extends ConsumerState<MainScaffold> {
     }
 
     return FloatingActionButton(
-      onPressed: onPressed,
+      onPressed: () {
+        HapticFeedback.lightImpact();
+        onPressed();
+      },
       backgroundColor: Theme.of(context).colorScheme.primary,
       foregroundColor: Theme.of(context).colorScheme.onPrimary,
       elevation: 6,
@@ -83,18 +87,21 @@ class _MainScaffoldState extends ConsumerState<MainScaffold> {
   }
 
   Widget _buildCenterAction() {
-    return GestureDetector(
-      onTap: _showStylingOptions,
-      child: Container(
+    return Tooltip(
+      message: 'Styling Options',
+      child: GestureDetector(
+        onTap: _showStylingOptions,
+        child: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: Theme.of(context).colorScheme.primary,
           shape: BoxShape.circle,
         ),
-        child: Icon(
-          LucideIcons.sparkles,
-          color: Theme.of(context).colorScheme.onPrimary,
-          size: 20,
+          child: Icon(
+            LucideIcons.sparkles,
+            color: Theme.of(context).colorScheme.onPrimary,
+            size: 20,
+          ),
         ),
       ),
     );
@@ -258,6 +265,7 @@ class _MainScaffoldState extends ConsumerState<MainScaffold> {
   }
 
   void _showStylingOptions() {
+    HapticFeedback.lightImpact();
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,

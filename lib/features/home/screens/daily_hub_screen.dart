@@ -1,5 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
@@ -56,7 +57,11 @@ class DailyHubScreen extends ConsumerWidget {
                 padding: const EdgeInsets.only(top: 12),
                 child: IconButton(
                   icon: const Icon(LucideIcons.calendar, size: 20),
-                  onPressed: () => context.push('/home/calendar'),
+                  tooltip: 'Calendar',
+                  onPressed: () {
+                    HapticFeedback.lightImpact();
+                    context.push('/home/calendar');
+                  },
                 ),
               ),
               const SizedBox(width: 8),
@@ -64,7 +69,11 @@ class DailyHubScreen extends ConsumerWidget {
                 padding: const EdgeInsets.only(top: 12),
                 child: IconButton(
                   icon: const Icon(LucideIcons.bell, size: 20),
-                  onPressed: () => context.push('/home/notifications'),
+                  tooltip: 'Notifications',
+                  onPressed: () {
+                    HapticFeedback.lightImpact();
+                    context.push('/home/notifications');
+                  },
                 ),
               ),
               const SizedBox(width: 12),
