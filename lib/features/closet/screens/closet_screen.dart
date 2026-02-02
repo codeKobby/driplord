@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -50,6 +51,7 @@ class _ClosetScreenState extends ConsumerState<ClosetScreen> {
   }
 
   void _toggleSearch() {
+    HapticFeedback.mediumImpact();
     setState(() {
       _isSearching = !_isSearching;
       if (!_isSearching) {
@@ -100,11 +102,13 @@ class _ClosetScreenState extends ConsumerState<ClosetScreen> {
               icon: const Icon(LucideIcons.search),
               onPressed: _toggleSearch,
               color: _AppColors.getTextPrimary(context),
+              tooltip: 'Search',
             ),
           IconButton(
             icon: const Icon(LucideIcons.sliders),
             onPressed: _showFilterSheet,
             color: _AppColors.getTextPrimary(context),
+            tooltip: 'Filter and Sort',
           ),
           const SizedBox(width: 8),
         ],
@@ -171,6 +175,7 @@ class _ClosetScreenState extends ConsumerState<ClosetScreen> {
               PrimaryButton(
                 text: "Try Again",
                 onPressed: () {
+                  HapticFeedback.lightImpact();
                   ref.invalidate(closetProvider);
                 },
                 icon: LucideIcons.refreshCw,
@@ -243,6 +248,7 @@ class _ClosetScreenState extends ConsumerState<ClosetScreen> {
         IconButton(
           icon: const Icon(LucideIcons.x, size: 20),
           onPressed: _toggleSearch,
+          tooltip: 'Clear search',
           padding: EdgeInsets.zero,
           constraints: const BoxConstraints(),
           color: _AppColors.getTextPrimary(context).withValues(alpha: 0.6),
@@ -282,6 +288,7 @@ class _ClosetScreenState extends ConsumerState<ClosetScreen> {
           PrimaryButton(
             text: "Get Started",
             onPressed: () {
+              HapticFeedback.lightImpact();
               context.push('/closet/add');
             },
             icon: LucideIcons.plus,
@@ -388,6 +395,7 @@ class _ClosetScreenState extends ConsumerState<ClosetScreen> {
   }
 
   void _showFilterSheet() {
+    HapticFeedback.mediumImpact();
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -406,6 +414,7 @@ class _ClosetScreenState extends ConsumerState<ClosetScreen> {
       selected: isSelected,
       onSelected: (selected) {
         if (selected) {
+          HapticFeedback.selectionClick();
           ref.read(selectedCategoryProvider.notifier).setCategory(label);
         }
       },
@@ -439,6 +448,7 @@ class _ClosetScreenState extends ConsumerState<ClosetScreen> {
     return GlassCard(
           padding: EdgeInsets.zero,
           onTap: () {
+            HapticFeedback.lightImpact();
             context.push('/closet/item/${item.id}');
           },
           child: Stack(

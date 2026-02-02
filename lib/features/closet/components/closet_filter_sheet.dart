@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import '../../../core/components/cards/glass_card.dart';
@@ -33,6 +34,7 @@ class ClosetFilterSheet extends ConsumerWidget {
               IconButton(
                 icon: const Icon(LucideIcons.x),
                 onPressed: () => Navigator.pop(context),
+                tooltip: 'Close',
                 color: isDarkMode ? AppColors.textSecondary : Colors.black54,
               ),
             ],
@@ -114,6 +116,7 @@ class ClosetFilterSheet extends ConsumerWidget {
               Expanded(
                 child: OutlinedButton(
                   onPressed: () {
+                    HapticFeedback.lightImpact();
                     ref.read(filterOptionsProvider.notifier).clearAllFilters();
                     ref
                         .read(sortOptionProvider.notifier)
@@ -146,7 +149,10 @@ class ClosetFilterSheet extends ConsumerWidget {
               Expanded(
                 child: PrimaryButton(
                   text: "Apply",
-                  onPressed: () => Navigator.pop(context),
+                  onPressed: () {
+                    HapticFeedback.lightImpact();
+                    Navigator.pop(context);
+                  },
                   fullWidth: false,
                 ),
               ),
@@ -181,6 +187,7 @@ class _SortChip extends ConsumerWidget {
       selected: isSelected,
       onSelected: (selected) {
         if (selected) {
+          HapticFeedback.selectionClick();
           ref.read(sortOptionProvider.notifier).setSortOption(value);
         }
       },
@@ -235,6 +242,7 @@ class _FilterChip extends ConsumerWidget {
       label: Text(label),
       selected: isSelected,
       onSelected: (selected) {
+        HapticFeedback.selectionClick();
         ref.read(filterOptionsProvider.notifier).toggleFilter(filterKey);
       },
       avatar: Icon(
