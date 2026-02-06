@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -98,12 +99,20 @@ class _ClosetScreenState extends ConsumerState<ClosetScreen> {
           if (!_isSearching)
             IconButton(
               icon: const Icon(LucideIcons.search),
-              onPressed: _toggleSearch,
+              tooltip: "Search",
+              onPressed: () {
+                HapticFeedback.mediumImpact();
+                _toggleSearch();
+              },
               color: _AppColors.getTextPrimary(context),
             ),
           IconButton(
             icon: const Icon(LucideIcons.sliders),
-            onPressed: _showFilterSheet,
+            tooltip: "Filters",
+            onPressed: () {
+              HapticFeedback.mediumImpact();
+              _showFilterSheet();
+            },
             color: _AppColors.getTextPrimary(context),
           ),
           const SizedBox(width: 8),
@@ -242,7 +251,11 @@ class _ClosetScreenState extends ConsumerState<ClosetScreen> {
         const SizedBox(width: 12),
         IconButton(
           icon: const Icon(LucideIcons.x, size: 20),
-          onPressed: _toggleSearch,
+          tooltip: "Close search",
+          onPressed: () {
+            HapticFeedback.lightImpact();
+            _toggleSearch();
+          },
           padding: EdgeInsets.zero,
           constraints: const BoxConstraints(),
           color: _AppColors.getTextPrimary(context).withValues(alpha: 0.6),
@@ -406,6 +419,7 @@ class _ClosetScreenState extends ConsumerState<ClosetScreen> {
       selected: isSelected,
       onSelected: (selected) {
         if (selected) {
+          HapticFeedback.selectionClick();
           ref.read(selectedCategoryProvider.notifier).setCategory(label);
         }
       },
