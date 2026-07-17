@@ -458,7 +458,7 @@ class _StyleCalendarScreenState extends ConsumerState<StyleCalendarScreen>
                 child: Image.network(
                   outfit.outfitImageUrl,
                   fit: BoxFit.cover,
-                  errorBuilder: (_, __, ___) => Container(
+                  errorBuilder: (_, _, _) => Container(
                     color: Theme.of(context).colorScheme.primary,
                     child: Icon(
                       LucideIcons.shirt,
@@ -1150,62 +1150,6 @@ class _StyleCalendarScreenState extends ConsumerState<StyleCalendarScreen>
     );
   }
 
-  Widget _buildWeatherForecast(BuildContext context, dynamic weather) {
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            Theme.of(context).colorScheme.primary.withValues(alpha: 0.1),
-            Theme.of(context).colorScheme.primary.withValues(alpha: 0.05),
-          ],
-        ),
-        borderRadius: BorderRadius.circular(AppDimensions.radiusSm),
-        border: Border.all(
-          color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.2),
-        ),
-      ),
-      child: Row(
-        children: [
-          Icon(
-            LucideIcons.cloudSun,
-            size: 20,
-            color: Theme.of(context).colorScheme.primary,
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Weather Forecast',
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
-                    color: Theme.of(context).colorScheme.primary,
-                    letterSpacing: 0.5,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  '${weather.temperatureString} · ${weather.condition}',
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: Theme.of(context).colorScheme.onSurface,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          TextButton(
-            onPressed: () => _showWeatherSuggestions(context),
-            child: const Text('Suggest'),
-          ),
-        ],
-      ),
-    );
-  }
-
   Widget _buildOutfitCard(BuildContext context, ScheduledOutfit outfit) {
     return Container(
       decoration: BoxDecoration(
@@ -1515,7 +1459,7 @@ class _StyleCalendarScreenState extends ConsumerState<StyleCalendarScreen>
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               itemCount: upcoming.take(5).length,
-              separatorBuilder: (_, __) => const SizedBox(width: 12),
+              separatorBuilder: (_, _) => const SizedBox(width: 12),
               itemBuilder: (context, index) {
                 final outfit = upcoming[index];
                 return _buildUpcomingCard(context, outfit);
@@ -1912,56 +1856,6 @@ class _StyleCalendarScreenState extends ConsumerState<StyleCalendarScreen>
 
     // Reroute to Canvas
     context.push('/try-on/compose', extra: {'scheduledDate': _selectedDay});
-  }
-
-  Widget _buildOutfitPickerCard(BuildContext context, Recommendation outfit) {
-    return GestureDetector(
-      onTap: () => _scheduleOutfitWithNotes(context, outfit),
-      child: Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(AppDimensions.radiusSm),
-          border: Border.all(
-            color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.2),
-          ),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            Image.network(outfit.imageUrl, fit: BoxFit.cover),
-            Positioned.fill(
-              child: Container(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      Colors.transparent,
-                      Colors.black.withValues(alpha: 0.8),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            Positioned(
-              bottom: 12,
-              left: 12,
-              right: 12,
-              child: Text(
-                outfit.title.toUpperCase(),
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                ),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
   }
 
   void _scheduleOutfitWithNotes(BuildContext context, Recommendation outfit) {

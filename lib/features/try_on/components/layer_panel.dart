@@ -41,9 +41,7 @@ class LayerPanel extends ConsumerWidget {
       width: isVisible ? 320 : 0,
       decoration: BoxDecoration(
         color: AppColors.surface,
-        border: Border(
-          left: BorderSide(color: AppColors.glassBorder),
-        ),
+        border: Border(left: BorderSide(color: AppColors.glassBorder)),
         boxShadow: [
           BoxShadow(
             color: AppColors.pureBlack.withValues(alpha: 0.1),
@@ -69,9 +67,7 @@ class LayerPanel extends ConsumerWidget {
       height: 60,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
-        border: Border(
-          bottom: BorderSide(color: AppColors.glassBorder),
-        ),
+        border: Border(bottom: BorderSide(color: AppColors.glassBorder)),
       ),
       child: Row(
         children: [
@@ -87,11 +83,7 @@ class LayerPanel extends ConsumerWidget {
           ),
           const Spacer(),
           IconButton(
-            icon: Icon(
-              LucideIcons.x,
-              size: 18,
-              color: AppColors.textSecondary,
-            ),
+            icon: Icon(LucideIcons.x, size: 18, color: AppColors.textSecondary),
             onPressed: onToggleVisibility,
             tooltip: 'Close Layers',
           ),
@@ -107,7 +99,11 @@ class LayerPanel extends ConsumerWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(LucideIcons.layers, size: 48, color: AppColors.textSecondary),
+              Icon(
+                LucideIcons.layers,
+                size: 48,
+                color: AppColors.textSecondary,
+              ),
               const SizedBox(height: 8),
               Text(
                 'No Items',
@@ -206,7 +202,7 @@ class LayerItem extends StatelessWidget {
         children: [
           // Layer Header
           _buildLayerHeader(),
-          
+
           // Layer Controls
           _buildLayerControls(),
         ],
@@ -333,9 +329,7 @@ class LayerItem extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.surfaceLight,
         borderRadius: BorderRadius.vertical(bottom: Radius.circular(12)),
-        border: Border(
-          top: BorderSide(color: AppColors.glassBorder),
-        ),
+        border: Border(top: BorderSide(color: AppColors.glassBorder)),
       ),
       child: Column(
         children: [
@@ -373,7 +367,11 @@ class LayerItem extends StatelessWidget {
           // Z-Index Display
           Row(
             children: [
-              Icon(LucideIcons.layers, size: 14, color: AppColors.textSecondary),
+              Icon(
+                LucideIcons.layers,
+                size: 14,
+                color: AppColors.textSecondary,
+              ),
               const SizedBox(width: 8),
               Text(
                 'Z-Index: ${item.zIndex}',
@@ -385,7 +383,7 @@ class LayerItem extends StatelessWidget {
               ),
               const Spacer(),
               Text(
-                'Scale: ${item.scale.toStringAsFixed(1)}x',
+                'Rotation: ${((item.rotation ?? 0.0) * 180 / 3.14159).toInt()}°',
                 style: GoogleFonts.inter(
                   fontSize: 10,
                   fontWeight: FontWeight.w600,
@@ -399,4 +397,3 @@ class LayerItem extends StatelessWidget {
     );
   }
 }
-
