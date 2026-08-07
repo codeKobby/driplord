@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -401,33 +402,40 @@ class _ClosetScreenState extends ConsumerState<ClosetScreen> {
     final currentCategory = ref.watch(selectedCategoryProvider);
     final isSelected = currentCategory == label;
 
-    return ChoiceChip(
-      label: Text(label),
+    return Semantics(
+      label: "Filter by $label",
       selected: isSelected,
-      onSelected: (selected) {
-        if (selected) {
-          ref.read(selectedCategoryProvider.notifier).setCategory(label);
-        }
-      },
-      selectedColor: Theme.of(context).colorScheme.primary,
-      backgroundColor: Colors.transparent,
-      labelStyle: TextStyle(
-        color: isSelected
-            ? Theme.of(context).colorScheme.onPrimary
-            : _AppColors.getTextPrimary(context),
-        fontSize: 13,
-        fontWeight: FontWeight.w600,
-      ),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
-        side: BorderSide(
+      button: true,
+      excludeSemantics: true,
+      child: ChoiceChip(
+        label: Text(label),
+        selected: isSelected,
+        onSelected: (selected) {
+          if (selected) {
+            HapticFeedback.lightImpact();
+            ref.read(selectedCategoryProvider.notifier).setCategory(label);
+          }
+        },
+        selectedColor: Theme.of(context).colorScheme.primary,
+        backgroundColor: Colors.transparent,
+        labelStyle: TextStyle(
           color: isSelected
-              ? Theme.of(context).colorScheme.primary
-              : _AppColors.getGlassBorder(context),
-          width: 1.2,
+              ? Theme.of(context).colorScheme.onPrimary
+              : _AppColors.getTextPrimary(context),
+          fontSize: 13,
+          fontWeight: FontWeight.w600,
         ),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(
+            color: isSelected
+                ? Theme.of(context).colorScheme.primary
+                : _AppColors.getGlassBorder(context),
+            width: 1.2,
+          ),
+        ),
+        showCheckmark: false,
       ),
-      showCheckmark: false,
     );
   }
 
