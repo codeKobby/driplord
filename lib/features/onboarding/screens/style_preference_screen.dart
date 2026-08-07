@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import '../../../core/components/common/driplord_scaffold.dart';
@@ -58,6 +59,7 @@ class _StylePreferenceScreenState extends State<StylePreferenceScreen> {
   final Set<String> _selectedStyles = {};
 
   void _toggleStyle(String style) {
+    HapticFeedback.lightImpact();
     setState(() {
       if (_selectedStyles.contains(style)) {
         _selectedStyles.remove(style);
@@ -123,10 +125,15 @@ class _StylePreferenceScreenState extends State<StylePreferenceScreen> {
                     final styleImage = style["image"]!;
                     final isSelected = _selectedStyles.contains(styleName);
 
-                    return GestureDetector(
-                          onTap: () => _toggleStyle(styleName),
-                          child: AnimatedScale(
-                            duration: const Duration(milliseconds: 200),
+                    return Semantics(
+                      button: true,
+                      label: "Select style: $styleName",
+                      hint: isSelected ? "Selected" : "Not selected",
+                      excludeSemantics: true,
+                      child: GestureDetector(
+                        onTap: () => _toggleStyle(styleName),
+                        child: AnimatedScale(
+                          duration: const Duration(milliseconds: 200),
                             scale: isSelected ? 0.95 : 1.0,
                             child: Container(
                               decoration: BoxDecoration(
@@ -204,7 +211,9 @@ class _StylePreferenceScreenState extends State<StylePreferenceScreen> {
                               ),
                             ),
                           ),
-                        )
+                        ),
+                      ),
+                    )
                         .animate()
                         .fadeIn(delay: (index * 40).ms)
                         .scale(begin: const Offset(0.9, 0.9));
