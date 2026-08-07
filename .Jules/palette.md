@@ -1,0 +1,3 @@
+## 2025-05-15 - Enhancing Interactive Clarity with Tooltips and Haptics
+**Learning:** Icon-only buttons in mobile interfaces often leave users guessing their function. In Flutter, the `tooltip` property on `IconButton` serves a dual purpose: it provides a visual hint on long-press (on some platforms) and, crucially, it acts as the semantic label for screen readers. Combining this with `HapticFeedback.lightImpact()` provides a satisfying "premium" feel that confirms user actions tactilely.
+**Action:** Always check for icon-only buttons and ensure they have a `tooltip`. For major actions (search, filters, main nav), always include `HapticFeedback.lightImpact()` to enhance the tactile experience.

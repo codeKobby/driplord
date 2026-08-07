@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -50,6 +51,7 @@ class _ClosetScreenState extends ConsumerState<ClosetScreen> {
   }
 
   void _toggleSearch() {
+    HapticFeedback.lightImpact();
     setState(() {
       _isSearching = !_isSearching;
       if (!_isSearching) {
@@ -100,11 +102,13 @@ class _ClosetScreenState extends ConsumerState<ClosetScreen> {
               icon: const Icon(LucideIcons.search),
               onPressed: _toggleSearch,
               color: _AppColors.getTextPrimary(context),
+              tooltip: 'Search',
             ),
           IconButton(
             icon: const Icon(LucideIcons.sliders),
             onPressed: _showFilterSheet,
             color: _AppColors.getTextPrimary(context),
+            tooltip: 'Filters',
           ),
           const SizedBox(width: 8),
         ],
@@ -246,6 +250,7 @@ class _ClosetScreenState extends ConsumerState<ClosetScreen> {
           padding: EdgeInsets.zero,
           constraints: const BoxConstraints(),
           color: _AppColors.getTextPrimary(context).withValues(alpha: 0.6),
+          tooltip: 'Close search',
         ),
       ],
     );
@@ -388,6 +393,7 @@ class _ClosetScreenState extends ConsumerState<ClosetScreen> {
   }
 
   void _showFilterSheet() {
+    HapticFeedback.lightImpact();
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
