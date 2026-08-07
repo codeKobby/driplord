@@ -96,15 +96,21 @@ class _ClosetScreenState extends ConsumerState<ClosetScreen> {
         ),
         actions: [
           if (!_isSearching)
-            IconButton(
-              icon: const Icon(LucideIcons.search),
-              onPressed: _toggleSearch,
+            Tooltip(
+              message: "Search closet",
+              child: IconButton(
+                icon: const Icon(LucideIcons.search),
+                onPressed: _toggleSearch,
+                color: _AppColors.getTextPrimary(context),
+              ),
+            ),
+          Tooltip(
+            message: "Filter closet",
+            child: IconButton(
+              icon: const Icon(LucideIcons.sliders),
+              onPressed: _showFilterSheet,
               color: _AppColors.getTextPrimary(context),
             ),
-          IconButton(
-            icon: const Icon(LucideIcons.sliders),
-            onPressed: _showFilterSheet,
-            color: _AppColors.getTextPrimary(context),
           ),
           const SizedBox(width: 8),
         ],
@@ -489,10 +495,13 @@ class _ClosetScreenState extends ConsumerState<ClosetScreen> {
                         color: Colors.white.withValues(alpha: 0.2),
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(
-                        LucideIcons.heart,
-                        size: 14,
-                        color: Colors.white,
+                      child: const Tooltip(
+                        message: "Favorite",
+                        child: Icon(
+                          LucideIcons.heart,
+                          size: 14,
+                          color: Colors.white,
+                        ),
                       ),
                     ),
                     if (isRecentlyAdded)
