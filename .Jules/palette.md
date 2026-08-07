@@ -1,0 +1,3 @@
+## 2025-05-15 - Enhancing Tactile Feedback and Accessibility in Closet
+**Learning:** In Flutter, adding `HapticFeedback` and `tooltip` to interactive elements significantly improves the perceived quality and accessibility of the interface. Specifically, using `mediumImpact` for significant UI changes (like opening a search bar or a bottom sheet) and `selectionClick` for granular interactions (like selecting a chip) creates a satisfying and intuitive user experience.
+**Action:** Always check icon-only buttons for missing `tooltip` properties and ensure that all custom interactive elements provide tactile feedback via `HapticFeedback`.

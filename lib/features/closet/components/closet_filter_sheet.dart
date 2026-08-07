@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import '../../../core/components/cards/glass_card.dart';
@@ -181,6 +182,7 @@ class _SortChip extends ConsumerWidget {
       selected: isSelected,
       onSelected: (selected) {
         if (selected) {
+          HapticFeedback.selectionClick();
           ref.read(sortOptionProvider.notifier).setSortOption(value);
         }
       },
@@ -235,6 +237,7 @@ class _FilterChip extends ConsumerWidget {
       label: Text(label),
       selected: isSelected,
       onSelected: (selected) {
+        HapticFeedback.selectionClick();
         ref.read(filterOptionsProvider.notifier).toggleFilter(filterKey);
       },
       avatar: Icon(
